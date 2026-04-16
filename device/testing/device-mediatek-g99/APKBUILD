@@ -1,0 +1,37 @@
+# Co-Maintainer: "Robert Eckelmann <longnoserob@postmarketos.org>"
+maintainer="Alicja Michalska <ellyqw@mainlining.org>"
+pkgname=device-mediatek-g99
+pkgdesc="Generic package for MT6789/MT8781 devices (using U-Boot EFI)"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	linux-postmarketos-mediatek-g99
+	postmarketos-base
+	make-dynpart-mappings
+	systemd-boot
+	unl0kr-fbforcerefresh
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	kernel-cmdline.conf
+	modules-initfs
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+sha512sums="
+c88fa5501398d51b455f8d607c291c2d366a3e550c0960d8d2908be37f1d35cd18e7ee5b3591a65bde4767e0e7672c909601a049c3482ac8eaad32473274a9db  deviceinfo
+69daee4953ac151d0928d8e7efc862d14b3cdaf5110badd7a5587657e17b27d12b3e5cd60095410427ba36958a2c69a9a6737ada72f561675a6f7074ede678f3  kernel-cmdline.conf
+22f6efc7be21b14095a4eb78bfc7c16d95d158da66bb524b80b9725ef9e8544a4a55824d673b23bc663d5e2978a712515e559759fea1e27f49318b0c0fc973fa  modules-initfs
+"
