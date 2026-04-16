@@ -3,7 +3,7 @@
 # Co-Maintainer: exkc <exkc@exkc.moe>
 maintainer="Robert Eckelmann <longnoserob@postmarketos.org>"
 pkgname=linux-postmarketos-marvell
-pkgver=6.18.5
+pkgver=6.19.12
 pkgrel=0
 pkgdesc="mainline (stable) for Marvell SoC"
 arch="armv7"
@@ -24,6 +24,7 @@ makedepends="
 	openssl-dev
 	perl
 	xz
+	zstd
 "
 replaces="linux-postmarketos-marvell-dove"
 
@@ -83,6 +84,6 @@ f025cf1e61516a133f52087a851ace4e074933dc36c6e02269503739c6c0ac6651477c27911135f8
 bece6f2dc2ca6c775224084d9a3bf282141751cdd1dcddea98427f2aab8f8b0be89b9e5c8577c33b668756e95f4721b083c310f0c393f6cf0b6609ff2e286c5e  0013.patch
 25eca1ce39c8986323f127d09e4028861a11e3272c900d0f41ca620782191aadba731c9d7b3ea45389f99631ab160be13a1e71954401636ec19c7d6a12a41cd6  0014.patch
 6b5298ffabacbdfa454187114a2854b5e5873e718b3282115eda68fd151d37c064e574ac1d082cbbde96a6675f5a32ce8de9ed3f8daa9f8dac3038e288bd97bb  wd-glacier.patch
-735c41f23846613cb52a4bc31820ee66251852d6a55c3a7aa29bd9a8e78634ea3042bff7090ef00652b35fa20523cb844c08f60486e6a0ee2cdef0e6b607e5fa  linux-postmarketos-marvell-6.18.5.tar.xz
-5b19d73c43488c1692fc57cbc6427a2632579bbbaf468ae08c33419111895a8eb8097ff90c9f1bdb516682156af5ebdc1f9433eb53652c1b44175dbd5146e19c  config-postmarketos-marvell.armv7
+11660fb73f0be12e6c1a7244c20a95d8ae3562928b42200fc71a50d5e2d2b2e13103fb865ca6023d08578c16b24a71faf22dde0811e623518d9cc8c8b46d3a68  linux-postmarketos-marvell-6.19.12.tar.xz
+6fa4612a34a7d207cc6d7b7c3e86ec266d670cd0980680652575c3988d1a4d4f964a4058026eb83f657dd6caa609e11a50e8174c52d80735a132c368eecb1b81  config-postmarketos-marvell.armv7
 "
