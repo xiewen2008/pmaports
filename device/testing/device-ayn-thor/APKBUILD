@@ -1,0 +1,51 @@
+# Maintainer: angelthorns <angelthorns@kohlroulade.lgbt>
+# Reference: <https://postmarketos.org/devicepkg>
+pkgname=device-ayn-thor
+pkgdesc="AYN Thor"
+pkgver=1
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="
+	linux-ayn
+	dtbloader
+	linux-firmware-qca
+	linux-firmware-qcom
+	postmarketos-base
+	soc-qcom
+	soc-qcom-qbootctl
+	systemd-boot
+	android-tools
+	make-dynpart-mappings
+	msm-fb-refresher
+	firmware-ayn-thor
+"
+makedepends="devicepkg-dev"
+source="
+	deviceinfo
+	modules-initfs
+"
+subpackages="
+	$pkgname-vulkan
+"
+
+build() {
+	devicepkg_build $startdir $pkgname
+}
+
+package() {
+	devicepkg_package $startdir $pkgname
+}
+
+vulkan() {
+	install_if="$pkgname=$pkgver-r$pkgrel vulkan-loader"
+	depends="mesa-vulkan-freedreno"
+	mkdir "$subpkgdir"
+}
+
+sha512sums="
+4c74ae42bcc545eac9fd9df853b0a8769955ab60e059a96a0684390f1f93d98a12dfdc2ed527307839acd0cc1799c1be72c53328242a519b4f4d08eee70dcda6  deviceinfo
+c6c6b5868a6567607436ce8587d0b4780ec6613af59a1e8fd17883a0e7e27f6459c2adf7a711c9d9d3534e7108c1abb1e2ce4c97cbed4cbb07be8594d6bf922f  modules-initfs
+"
