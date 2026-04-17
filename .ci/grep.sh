@@ -130,6 +130,18 @@ if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
 		fi
 	fi
 
+	# Find all moved, added, or generally modified kernel APKBUILDs
+	MODIFIED_KERNEL_PACKAGES=$(git show --pretty="" --name-only --diff-filter=AMR "$CI_MERGE_REQUEST_DIFF_BASE_SHA"..HEAD | grep "device/\(main\|community\|testing\|downstream\)/linux-.*/APKBUILD" || true)
+
+	if [ -n "$MODIFIED_KERNEL_PACKAGES" ]; then
+		# Disallow installing kernel modules outside /usr/
+		if grep -qr 'INSTALL_MOD_PATH="$pkgdir"' $MODIFIED_KERNEL_PACKAGES; then
+			echo 'ERROR: Please set INSTALL_MOD_PATH to "$pkgdir"/usr.'
+			grep --color=always -Hr 'INSTALL_MOD_PATH="\$pkgdir"' $MODIFIED_KERNEL_PACKAGES
+			exit_code=1
+		fi
+	fi
+
 	# Disallow adding packages without a maintainer set
 	NEW_APKBUILDS=$(git show --pretty="" --name-only --diff-filter=A "$CI_MERGE_REQUEST_DIFF_BASE_SHA"..HEAD | grep APKBUILD || true)
 
